@@ -12,7 +12,7 @@ if (Test-Path $AutoSSH) {Write-Host "Automatically ssh to any of your server mac
 # Empty space
 Write-Host ""
 # Print server IP's
-if (Test-Path $ServerIP) { & $ServerIP }
+if (Test-Path $ServerIP) {. $ServerIP}
 
 # Actual prompt
 function prompt {

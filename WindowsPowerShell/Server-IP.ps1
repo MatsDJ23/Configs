@@ -1,4 +1,4 @@
-# 1. Maak een array van objecten met Hostname en IP
+# Keeps a list of server names and ssh commands
 $servers = @(
     [PSCustomObject]@{ Name = "Proxmox"; 	SSH = "root@192.168.2.69" },
     [PSCustomObject]@{ Name = "MEDIASERVER";    SSH = "root@192.168.2.153" },
@@ -7,9 +7,10 @@ $servers = @(
     [PSCustomObject]@{ Name = "ARRSTACK"; 	SSH = "matsdj09@192.168.2.50" }
 )
 
-# 2. Loop door elk element met foreach en print de gegevens
+
+# Loop door elk element van de array die word geinclude met '& $serverip' als
 foreach ($server in $servers) {
     "{0,-15} {1}" -f "$($server.Name):", $server.SSH
 }
-
 Write-Host ""
+
